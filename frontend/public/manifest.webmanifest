@@ -1,0 +1,18 @@
+{
+  "name": "Dosti Savings",
+  "short_name": "Dosti Savings",
+  "description": "Private joint savings ledger for two friends in PKR (Asia/Karachi).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

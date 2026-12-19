@@ -1,0 +1,51 @@
+{
+  "name": "dosti-savings",
+  "version": "1.0.0",
+  "description": "WhatsApp-based joint savings management system for two friends (PKR, Asia/Karachi)",
+  "private": true,
+  "type": "commonjs",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "prisma generate && tsc -p tsconfig.json",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "prisma generate && tsc -p tsconfig.json && npm --prefix frontend run build",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:validate": "prisma validate",
+    "db:check": "tsx src/scripts/check-db.ts",
+    "setup:members": "tsx src/scripts/setup-members.ts",
+    "setup:web-users": "tsx src/scripts/setup-web-users.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^10.1.1",
+    "@fastify/static": "^11.0.0",
+    "@node-rs/argon2": "^2.2.2",
+    "@prisma/client": "^6.6.0",
+    "dotenv": "^16.5.0",
+    "fastify": "^5.2.1",
+    "node-cron": "^3.0.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/node-cron": "^3.0.11",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

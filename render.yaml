@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: dosti-savings
+    runtime: node
+    plan: free
+    region: singapore
+    # Install backend + frontend dependencies (including Vite/TypeScript/Prisma CLI) and build both
+    buildCommand: npm ci --include=dev && npm --prefix frontend ci --include=dev && npm run build
+    # Applies any pending additive Prisma migrations safely, then serves frontend + API on one domain
+    startCommand: npm run prisma:migrate && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: "0.0.0.0"
+      # Required: Use your EXISTING Supabase PostgreSQL connection strings
+      # (URL-encode special characters like @ -> %40 in the password portion)
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: WEB_SESSION_DAYS
+        value: "7"
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: DEFAULT_DAILY_TARGET_PKR
+        value: "200"
+      - key: DEFAULT_REMINDER_TIME
+        value: "21:00"
+      # ------------------------------------------------------------------
+      # Optional variables — add these in Render Dashboard only if needed:
+      #
+      # Private receipt uploads (Supabase Storage, bucket public=false):
+      #   SUPABASE_URL
+      #   SUPABASE_SERVICE_ROLE_KEY
+      #   SUPABASE_RECEIPTS_BUCKET=dosti-receipts
+      #
+      # Protected admin API (/api/admin/*):
+      #   ADMIN_API_KEY (min 24 random chars)
+      #
+      # Meta WhatsApp Cloud API (NOT required for the web application):
+      #   WHATSAPP_API_VERSION=v21.0
+      #   WHATSAPP_PHONE_NUMBER_ID
+      #   WHATSAPP_BUSINESS_ACCOUNT_ID
+      #   WHATSAPP_ACCESS_TOKEN
+      #   WHATSAPP_VERIFY_TOKEN
+      #   WHATSAPP_APP_SECRET
+      #   REMINDER_TEMPLATE_NAME
+      #   REMINDER_TEMPLATE_LANG=en_US
+      # ------------------------------------------------------------------
